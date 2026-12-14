@@ -11,7 +11,6 @@ export type PhotoImageType = {
 
 export type PhotoType = PhotoImageType & {
   caption: string | null
-  favorites: number
   taken_at: string | null
   focal_length_mm: string | null
   aperture: string | null

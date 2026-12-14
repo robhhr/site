@@ -2,7 +2,6 @@
 import type {ThoughtType} from '../../types/thought.types'
 import {getDate} from '../../utils/get-date'
 import MarkdownRenderer from '../markdown-renderer'
-import ButtonHeart from '../button-heart.astro'
 import Pinned from '../pinned.astro'
 import TagList from '../tag-list.astro'
 
@@ -18,18 +17,10 @@ type Props = {thought: ThoughtType}
   <div class="mt-2 flex items-center justify-between">
     <TagList tags={thought.tags} />
 
-    <div class="ml-auto flex items-center">
-      <time
-        datetime={thought.created_at}
-        class="text-primary-light/65 text-xs"
-        >{getDate(thought.created_at)}</time
-      >
-      <span class="mx-1"> • </span>
-      <ButtonHeart
-        itemId={thought.id}
-        favorites={thought.favorites}
-        type="thoughts"
-      />
-    </div>
+    <time
+      datetime={thought.created_at}
+      class="text-primary-light/65 ml-auto text-xs"
+      >{getDate(thought.created_at)}</time
+    >
   </div>
 </article>
