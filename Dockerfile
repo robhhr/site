@@ -1,4 +1,4 @@
-FROM node:lts-slim as runtime
+FROM node:24-slim as runtime
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
