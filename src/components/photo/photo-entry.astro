@@ -1,7 +1,6 @@
 ---
 import type {PhotoType} from '../../types/photo.types'
 import Photo from './photo.astro'
-import ButtonHeart from '../button-heart.astro'
 
 type Props = {
   photo: PhotoType
@@ -26,15 +25,12 @@ const exif = exifCaption(photo)
 
 <li id={photo.id} class="scroll-mt-6">
   <Photo photo={photo} eager={eager} />
-  <div class="mt-1.5">
-    <div class="flex items-center justify-between gap-2">
-      {photo.caption && <p class="text-sm">{photo.caption}</p>}
-      <ButtonHeart
-        itemId={photo.id}
-        favorites={photo.favorites}
-        type="photos"
-      />
-    </div>
-    {exif && <p class="mt-1 text-xs opacity-60">{exif}</p>}
-  </div>
+  {
+    (photo.caption || exif) && (
+      <div class="mt-1.5">
+        {photo.caption && <p class="text-sm">{photo.caption}</p>}
+        {exif && <p class="mt-1 text-xs opacity-60">{exif}</p>}
+      </div>
+    )
+  }
 </li>

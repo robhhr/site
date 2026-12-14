@@ -42,7 +42,7 @@ const fromPublishedPhotos = `
   ORDER BY p.created_at DESC, p.id
 `
 
-// homepage grid: thumbnails only, so no exif or favorites columns
+// homepage grid: thumbnails only, so no exif columns
 export async function getLatestPhotos({limit}: {limit?: number} = {}) {
   const sql = `
     SELECT p.id, p.storage_prefix, p.width, p.height, p.widths, p.placeholder,
@@ -64,7 +64,7 @@ export async function getLatestPhotos({limit}: {limit?: number} = {}) {
 export async function getPublishedPhotos({limit}: {limit?: number} = {}) {
   const sql = `
     SELECT p.id, p.storage_prefix, p.width, p.height, p.widths, p.placeholder,
-           p.caption, p.favorites, p.taken_at, p.focal_length_mm, p.aperture,
+           p.caption, p.taken_at, p.focal_length_mm, p.aperture,
            p.shutter_speed, p.iso, p.camera_model, p.lens_model
     ${fromPublishedPhotos}
     LIMIT $1
@@ -96,7 +96,7 @@ export async function getCollectionBySlug(slug: string) {
 
   const photosSql = `
     SELECT id, storage_prefix, width, height, widths, placeholder, caption,
-           favorites, taken_at, focal_length_mm, aperture, shutter_speed, iso,
+           taken_at, focal_length_mm, aperture, shutter_speed, iso,
            camera_model, lens_model
     FROM photos
     WHERE collection_id = $1 AND is_published = true
@@ -110,38 +110,4 @@ export async function getCollectionBySlug(slug: string) {
   }
 
   return {...collection.data.rows[0], photos: photos.data.rows}
-}
-
-export async function incrementFavorites(photoId: string) {
-  const sql = `
-    UPDATE photos
-    SET favorites = favorites + 1, updated_at = now()
-    WHERE id = $1
-    RETURNING favorites
-  `
-  const result = await tryCatch(query(sql, [photoId]))
-
-  if (result.error) {
-    console.error(result.error)
-    return null
-  }
-
-  return result.data.rows[0]?.favorites
-}
-
-export async function decrementFavorites(photoId: string) {
-  const sql = `
-    UPDATE photos
-    SET favorites = GREATEST(favorites - 1, 0), updated_at = now()
-    WHERE id = $1
-    RETURNING favorites
-  `
-  const result = await tryCatch(query(sql, [photoId]))
-
-  if (result.error) {
-    console.error(result.error)
-    return null
-  }
-
-  return result.data.rows[0]?.favorites
 }
